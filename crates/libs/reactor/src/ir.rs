@@ -352,6 +352,7 @@ pub(crate) fn validate_property(kind: ObjectType, property: &Property) -> Result
         | (ValueType::CornerRadius, PropertyValue::CornerRadius(_))
         | (ValueType::Duration, PropertyValue::Duration(_))
         | (ValueType::DragDropPolicy, PropertyValue::DragDropPolicy(_))
+        | (ValueType::InputSystemCursorShape, PropertyValue::InputSystemCursorShape(_))
         | (ValueType::F64, PropertyValue::F64(_))
         | (ValueType::FontWeight, PropertyValue::FontWeight(_))
         | (ValueType::GridLengths, PropertyValue::GridLengths(_))

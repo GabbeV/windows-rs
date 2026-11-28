@@ -193,7 +193,9 @@ enum PropertyAdapter {
     RichEditText,
     RichTextBlocks,
     SelectionIndex,
+    SystemCursor,
     ThemeBrush,
+    ThemeElevation,
     ThemeTransitions,
     Uri,
 }
@@ -206,7 +208,7 @@ impl PropertyAdapter {
             Self::IconElement | Self::IconSource => "Icon",
             Self::ImageUri => "ImageSource",
             Self::ImplicitOpacityTransition | Self::ImplicitScaleTransition => "Duration",
-            Self::ImplicitScale => "F64",
+            Self::ImplicitScale | Self::ThemeElevation => "F64",
             Self::InspectableString | Self::PathData | Self::RichEditText | Self::Uri => "String",
             Self::InspectableStringList => "StringList",
             Self::KeyAccelerators => "KeyAccelerators",
@@ -218,6 +220,7 @@ impl PropertyAdapter {
             Self::ResourceStyle => "ButtonStyle",
             Self::RichTextBlocks => "RichText",
             Self::SelectionIndex => "SelectionIndex",
+            Self::SystemCursor => "InputSystemCursorShape",
             Self::ThemeBrush => "Brush",
             Self::ThemeTransitions => "ThemeTransitions",
         }
@@ -2170,7 +2173,9 @@ fn generate_native(schema: &Schema, metadata: &tool_reactor_metadata::MetadataRe
             } else {
                 format!("put_{native}")
             };
-            let interface = if property.adapter == Some(PropertyAdapter::NumberBoxClearButton) {
+            let interface = if property.adapter == Some(PropertyAdapter::SystemCursor) {
+                "IUIElementProtected"
+            } else if property.adapter == Some(PropertyAdapter::NumberBoxClearButton) {
                 "INumberBox"
             } else if property
                 .adapter
@@ -2506,6 +2511,24 @@ fn emit_native_property_arms(
         }
         return;
     }
+    if adapter == Some(PropertyAdapter::SystemCursor) {
+        output.push_str(&format!(
+            "{pattern}None) => Some(set_system_cursor(&{target}, None)),\n\
+             {pattern}Some(PropertyValue::InputSystemCursorShape(value))) => \
+             Some(set_system_cursor(&{target}, Some(*value))),\n"
+        ));
+        return;
+    }
+    if adapter == Some(PropertyAdapter::ThemeElevation) {
+        output.push_str(&format!(
+            "{pattern}None) => Some({target}.cast::<native::UIElement>().map_err(Into::into)\
+             .and_then(|object| set_theme_elevation(&object, 0.0))),\n\
+             {pattern}Some(PropertyValue::F64(value))) => \
+             Some({target}.cast::<native::UIElement>().map_err(Into::into)\
+             .and_then(|object| set_theme_elevation(&object, *value))),\n"
+        ));
+        return;
+    }
     if adapter == Some(PropertyAdapter::RichEditText) {
         output.push_str(&format!(
             "{pattern}None) => Some(set_rich_edit_text(&{target}, \"\")),\n\
@@ -2839,6 +2862,7 @@ fn generate(schema: &Schema, metadata: &tool_reactor_metadata::MetadataResolver)
              I32,\n\
              Icon,\n\
              ImageSource,\n\
+             InputSystemCursorShape,\n\
              KeyAccelerators,\n\
              KeyEventInfo,\n\
              NavigationViewDisplayMode,\n\
@@ -3820,6 +3844,7 @@ fn property_value_parts(value: &str, name: &str) -> String {
         "I32" => format!("PropertyValue::I32({name})"),
         "Icon" => format!("PropertyValue::Icon({name}.into())"),
         "ImageSource" => format!("PropertyValue::ImageSource({name})"),
+        "InputSystemCursorShape" => format!("PropertyValue::InputSystemCursorShape({name})"),
         "KeyAccelerators" => format!("PropertyValue::KeyAccelerators({name})"),
         "OptionalF64" => format!("PropertyValue::OptionalF64({name}.into())"),
         "OptionalBool" => format!("PropertyValue::OptionalBool({name}.into())"),
@@ -4053,6 +4078,7 @@ fn live_property_sample(
         "DragDropPolicy" => "DragDropPolicy::new()".to_string(),
         "FontWeight" => "FontWeight::SEMI_BOLD".to_string(),
         "GridLengths" => "[GridLength::Auto]".to_string(),
+        "InputSystemCursorShape" => "InputSystemCursorShape::SizeAll".to_string(),
         "KeyAccelerators" => "KeyAccelerators::default()".to_string(),
         "OptionalBool" => "Some(true)".to_string(),
         "OptionalF64" => "Some(1.0)".to_string(),
@@ -4142,6 +4168,7 @@ fn is_builtin_value(value: &str) -> bool {
             | "I32"
             | "Icon"
             | "ImageSource"
+            | "InputSystemCursorShape"
             | "KeyAccelerators"
             | "OptionalDateTime"
             | "OptionalF64"

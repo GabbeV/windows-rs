@@ -11836,6 +11836,50 @@ pub struct IInline_Vtbl {
     pub base__: windows_core::IInspectable_Vtbl,
 }
 windows_core::imp::define_interface!(
+    IInputCursor,
+    IInputCursor_Vtbl,
+    0x359b15f9_19c2_5714_8432_75176826406b
+);
+impl windows_core::RuntimeType for IInputCursor {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct IInputCursor_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+}
+windows_core::imp::define_interface!(
+    IInputSystemCursor,
+    IInputSystemCursor_Vtbl,
+    0x59f538e7_c500_59ab_8b54_0bc6100fd49e
+);
+impl windows_core::RuntimeType for IInputSystemCursor {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct IInputSystemCursor_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+}
+windows_core::imp::define_interface!(
+    IInputSystemCursorStatics,
+    IInputSystemCursorStatics_Vtbl,
+    0xd3860bb6_698a_5814_aedd_c2fa8bba5a02
+);
+impl windows_core::RuntimeType for IInputSystemCursorStatics {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct IInputSystemCursorStatics_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+    pub Create: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        InputSystemCursorShape,
+        *mut *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+}
+windows_core::imp::define_interface!(
     IItemContainer,
     IItemContainer_Vtbl,
     0x6332a67f_7fd9_53c7_afd8_cfa1237cf6d1
@@ -17481,6 +17525,19 @@ pub struct ISelectorStatics_Vtbl {
         *mut *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
 }
+windows_core::imp::define_interface!(
+    IShadow,
+    IShadow_Vtbl,
+    0xcc12fd6a_50aa_5eb3_9a0e_b938b454c439
+);
+impl windows_core::RuntimeType for IShadow {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct IShadow_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+}
 windows_core::imp::define_interface!(IShape, IShape_Vtbl, 0x9941aad3_6af2_5ba2_9085_8506d5f2485e);
 impl windows_core::RuntimeType for IShape {
     const SIGNATURE: windows_core::imp::ConstBuffer =
@@ -19940,6 +19997,38 @@ pub struct ITextElement_Vtbl {
         unsafe extern "system" fn(*mut core::ffi::c_void, FontStyle) -> windows_core::HRESULT,
 }
 windows_core::imp::define_interface!(
+    IThemeShadow,
+    IThemeShadow_Vtbl,
+    0xc264208a_d1f4_58ae_8a88_fc59148bee69
+);
+impl windows_core::RuntimeType for IThemeShadow {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct IThemeShadow_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+}
+windows_core::imp::define_interface!(
+    IThemeShadowFactory,
+    IThemeShadowFactory_Vtbl,
+    0x704a9c96_76a0_569e_8ceb_34e92a23fe11
+);
+impl windows_core::RuntimeType for IThemeShadowFactory {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct IThemeShadowFactory_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+    pub CreateInstance: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+}
+windows_core::imp::define_interface!(
     ITimePicker,
     ITimePicker_Vtbl,
     0xed4baa33_c240_5934_9229_82d37b26f846
@@ -21144,6 +21233,16 @@ impl IUIElement {
             .ok()
         }
     }
+    pub(crate) fn Translation(&self) -> windows_core::Result<Vector3> {
+        unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(self).Translation)(
+                windows_core::Interface::as_raw(self),
+                &mut result__,
+            )
+            .map(|| result__)
+        }
+    }
     pub(crate) fn SetTranslation(&self, value: Vector3) -> windows_core::Result<()> {
         unsafe {
             (windows_core::Interface::vtable(self).SetTranslation)(
@@ -21211,6 +21310,18 @@ impl IUIElement {
     {
         unsafe {
             (windows_core::Interface::vtable(self).SetXamlRoot)(
+                windows_core::Interface::as_raw(self),
+                value.param().abi(),
+            )
+            .ok()
+        }
+    }
+    pub(crate) fn SetShadow<P0>(&self, value: P0) -> windows_core::Result<()>
+    where
+        P0: windows_core::Param<Shadow>,
+    {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetShadow)(
                 windows_core::Interface::as_raw(self),
                 value.param().abi(),
             )
@@ -21860,7 +21971,8 @@ pub struct IUIElement_Vtbl {
         *mut core::ffi::c_void,
         *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
-    Translation: usize,
+    pub Translation:
+        unsafe extern "system" fn(*mut core::ffi::c_void, *mut Vector3) -> windows_core::HRESULT,
     pub SetTranslation:
         unsafe extern "system" fn(*mut core::ffi::c_void, Vector3) -> windows_core::HRESULT,
     TranslationTransition: usize,
@@ -21898,7 +22010,10 @@ pub struct IUIElement_Vtbl {
         *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
     Shadow: usize,
-    SetShadow: usize,
+    pub SetShadow: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
     RasterizationScale: usize,
     SetRasterizationScale: usize,
     pub FocusState:
@@ -22101,6 +22216,38 @@ pub struct IUIElement_Vtbl {
         *mut core::ffi::c_void,
         FocusState,
         *mut bool,
+    ) -> windows_core::HRESULT,
+}
+windows_core::imp::define_interface!(
+    IUIElementProtected,
+    IUIElementProtected_Vtbl,
+    0x8f69b9e9_1f00_5834_9bf1_a9257bed39f0
+);
+impl windows_core::RuntimeType for IUIElementProtected {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+impl IUIElementProtected {
+    pub(crate) fn SetProtectedCursor<P0>(&self, value: P0) -> windows_core::Result<()>
+    where
+        P0: windows_core::Param<InputCursor>,
+    {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetProtectedCursor)(
+                windows_core::Interface::as_raw(self),
+                value.param().abi(),
+            )
+            .ok()
+        }
+    }
+}
+#[repr(C)]
+pub struct IUIElementProtected_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+    ProtectedCursor: usize,
+    pub SetProtectedCursor: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
 }
 windows_core::imp::define_interface!(
@@ -23763,6 +23910,115 @@ impl windows_core::RuntimeName for InlineCollection {
 }
 unsafe impl Send for InlineCollection {}
 unsafe impl Sync for InlineCollection {}
+#[repr(transparent)]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InputCursor(windows_core::IUnknown);
+windows_core::imp::interface_hierarchy!(
+    InputCursor,
+    windows_core::IUnknown,
+    windows_core::IInspectable
+);
+impl windows_core::RuntimeType for InputCursor {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_class::<Self, IInputCursor>();
+}
+unsafe impl windows_core::Interface for InputCursor {
+    type Vtable = <IInputCursor as windows_core::Interface>::Vtable;
+    const IID: windows_core::GUID = <IInputCursor as windows_core::Interface>::IID;
+}
+impl core::ops::Deref for InputCursor {
+    type Target = IInputCursor;
+    fn deref(&self) -> &Self::Target {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl windows_core::RuntimeName for InputCursor {
+    const NAME: &'static str = "Microsoft.UI.Input.InputCursor";
+}
+unsafe impl Send for InputCursor {}
+unsafe impl Sync for InputCursor {}
+#[repr(transparent)]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InputSystemCursor(windows_core::IUnknown);
+windows_core::imp::interface_hierarchy!(
+    InputSystemCursor,
+    windows_core::IUnknown,
+    windows_core::IInspectable
+);
+windows_core::imp::required_hierarchy!(InputSystemCursor, InputCursor);
+impl InputSystemCursor {
+    pub(crate) fn Create(r#type: InputSystemCursorShape) -> windows_core::Result<Self> {
+        Self::IInputSystemCursorStatics(|this| unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(this).Create)(
+                windows_core::Interface::as_raw(this),
+                r#type,
+                &mut result__,
+            )
+            .and_then(|| windows_core::imp::Type::from_abi(result__))
+        })
+    }
+    fn IInputSystemCursorStatics<
+        R,
+        F: FnOnce(&IInputSystemCursorStatics) -> windows_core::Result<R>,
+    >(
+        callback: F,
+    ) -> windows_core::Result<R> {
+        static SHARED: windows_core::imp::FactoryCache<
+            InputSystemCursor,
+            IInputSystemCursorStatics,
+        > = windows_core::imp::FactoryCache::new();
+        SHARED.call(callback)
+    }
+}
+impl windows_core::RuntimeType for InputSystemCursor {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_class::<Self, IInputSystemCursor>();
+}
+unsafe impl windows_core::Interface for InputSystemCursor {
+    type Vtable = <IInputSystemCursor as windows_core::Interface>::Vtable;
+    const IID: windows_core::GUID = <IInputSystemCursor as windows_core::Interface>::IID;
+}
+impl core::ops::Deref for InputSystemCursor {
+    type Target = IInputSystemCursor;
+    fn deref(&self) -> &Self::Target {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl windows_core::RuntimeName for InputSystemCursor {
+    const NAME: &'static str = "Microsoft.UI.Input.InputSystemCursor";
+}
+unsafe impl Send for InputSystemCursor {}
+unsafe impl Sync for InputSystemCursor {}
+#[repr(transparent)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct InputSystemCursorShape(pub i32);
+impl InputSystemCursorShape {
+    pub const Arrow: Self = Self(0);
+    pub const Cross: Self = Self(1);
+    pub const Hand: Self = Self(3);
+    pub const Help: Self = Self(4);
+    pub const IBeam: Self = Self(5);
+    pub const SizeAll: Self = Self(6);
+    pub const SizeNortheastSouthwest: Self = Self(7);
+    pub const SizeNorthSouth: Self = Self(8);
+    pub const SizeNorthwestSoutheast: Self = Self(9);
+    pub const SizeWestEast: Self = Self(10);
+    pub const UniversalNo: Self = Self(11);
+    pub const UpArrow: Self = Self(12);
+    pub const Wait: Self = Self(13);
+    pub const Pin: Self = Self(14);
+    pub const Person: Self = Self(15);
+    pub const AppStarting: Self = Self(16);
+}
+impl windows_core::imp::TypeKind for InputSystemCursorShape {
+    type TypeKind = windows_core::imp::CopyType;
+}
+impl windows_core::RuntimeType for InputSystemCursorShape {
+    const SIGNATURE: windows_core::imp::ConstBuffer = windows_core::imp::ConstBuffer::from_slice(
+        b"enum(Microsoft.UI.Input.InputSystemCursorShape;i4)",
+    );
+}
 #[repr(transparent)]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ItemCollection(windows_core::IUnknown);
@@ -28573,6 +28829,30 @@ unsafe impl Send for SelectorItem {}
 unsafe impl Sync for SelectorItem {}
 #[repr(transparent)]
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Shadow(windows_core::IUnknown);
+windows_core::imp::interface_hierarchy!(Shadow, windows_core::IUnknown, windows_core::IInspectable);
+windows_core::imp::required_hierarchy!(Shadow, DependencyObject);
+impl windows_core::RuntimeType for Shadow {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_class::<Self, IShadow>();
+}
+unsafe impl windows_core::Interface for Shadow {
+    type Vtable = <IShadow as windows_core::Interface>::Vtable;
+    const IID: windows_core::GUID = <IShadow as windows_core::Interface>::IID;
+}
+impl core::ops::Deref for Shadow {
+    type Target = IShadow;
+    fn deref(&self) -> &Self::Target {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl windows_core::RuntimeName for Shadow {
+    const NAME: &'static str = "Microsoft.UI.Xaml.Media.Shadow";
+}
+unsafe impl Send for Shadow {}
+unsafe impl Sync for Shadow {}
+#[repr(transparent)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Shape(windows_core::IUnknown);
 windows_core::imp::interface_hierarchy!(Shape, windows_core::IUnknown, windows_core::IInspectable);
 windows_core::imp::required_hierarchy!(Shape, FrameworkElement, UIElement, DependencyObject);
@@ -30488,6 +30768,55 @@ impl windows_core::RuntimeType for TextWrapping {
     const SIGNATURE: windows_core::imp::ConstBuffer =
         windows_core::imp::ConstBuffer::from_slice(b"enum(Microsoft.UI.Xaml.TextWrapping;i4)");
 }
+#[repr(transparent)]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ThemeShadow(windows_core::IUnknown);
+windows_core::imp::interface_hierarchy!(
+    ThemeShadow,
+    windows_core::IUnknown,
+    windows_core::IInspectable
+);
+windows_core::imp::required_hierarchy!(ThemeShadow, Shadow, DependencyObject);
+impl ThemeShadow {
+    pub(crate) fn new() -> windows_core::Result<Self> {
+        Self::IThemeShadowFactory(|this| unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(this).CreateInstance)(
+                windows_core::Interface::as_raw(this),
+                core::ptr::null_mut(),
+                core::ptr::null_mut(),
+                &mut result__,
+            )
+            .and_then(|| windows_core::imp::Type::from_abi(result__))
+        })
+    }
+    fn IThemeShadowFactory<R, F: FnOnce(&IThemeShadowFactory) -> windows_core::Result<R>>(
+        callback: F,
+    ) -> windows_core::Result<R> {
+        static SHARED: windows_core::imp::FactoryCache<ThemeShadow, IThemeShadowFactory> =
+            windows_core::imp::FactoryCache::new();
+        SHARED.call(callback)
+    }
+}
+impl windows_core::RuntimeType for ThemeShadow {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_class::<Self, IThemeShadow>();
+}
+unsafe impl windows_core::Interface for ThemeShadow {
+    type Vtable = <IThemeShadow as windows_core::Interface>::Vtable;
+    const IID: windows_core::GUID = <IThemeShadow as windows_core::Interface>::IID;
+}
+impl core::ops::Deref for ThemeShadow {
+    type Target = IThemeShadow;
+    fn deref(&self) -> &Self::Target {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl windows_core::RuntimeName for ThemeShadow {
+    const NAME: &'static str = "Microsoft.UI.Xaml.Media.ThemeShadow";
+}
+unsafe impl Send for ThemeShadow {}
+unsafe impl Sync for ThemeShadow {}
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Thickness {

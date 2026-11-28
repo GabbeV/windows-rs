@@ -323,6 +323,17 @@ name = "ScaleTransition"
 adapter = "implicit_scale_transition"
 
 [[objects.properties]]
+name = "Elevation"
+native = "Shadow"
+adapter = "theme_elevation"
+validation = "finite_non_negative"
+
+[[objects.properties]]
+name = "Cursor"
+native = "ProtectedCursor"
+adapter = "system_cursor"
+
+[[objects.properties]]
 name = "CapturePointerOnPress"
 adapter = "pointer_capture"
 

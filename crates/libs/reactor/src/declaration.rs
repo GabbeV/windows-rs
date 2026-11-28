@@ -1089,6 +1089,7 @@ pub enum PropertyValue {
     CornerRadius(CornerRadius),
     Duration(Duration),
     DragDropPolicy(Rc<DragDropPolicy>),
+    InputSystemCursorShape(InputSystemCursorShape),
     F64(f64),
     FontWeight(FontWeight),
     GridLengths(Rc<[GridLength]>),

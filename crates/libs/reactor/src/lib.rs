@@ -26,6 +26,8 @@ mod sealed {
 mod window;
 mod motion;
 
+pub use native::bindings::InputSystemCursorShape;
+
 use std::any::{Any, TypeId};
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};

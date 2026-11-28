@@ -2285,6 +2285,23 @@ impl Border {
         );
         self
     }
+    pub fn elevation(mut self, elevation: f64) -> Self {
+        assert!(
+            elevation.is_finite() && elevation >= 0.0,
+            "Border.Elevation requires finite_non_negative"
+        );
+        self.0 = self
+            .0
+            .property(PropertyId::Elevation, PropertyValue::F64(elevation));
+        self
+    }
+    pub fn cursor(mut self, cursor: InputSystemCursorShape) -> Self {
+        self.0 = self.0.property(
+            PropertyId::Cursor,
+            PropertyValue::InputSystemCursorShape(cursor),
+        );
+        self
+    }
     pub fn capture_pointer_on_press(mut self, capture_pointer_on_press: bool) -> Self {
         self.0 = self.0.property(
             PropertyId::CapturePointerOnPress,

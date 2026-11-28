@@ -5150,6 +5150,28 @@ impl GeneratedHandle {
                     .map_err(Into::into)
                     .and_then(|object| set_scale_transition(&object, Some(*value))),
             ),
+            (Self::Border(object), PropertyId::Elevation, None) => Some(
+                object
+                    .value
+                    .cast::<native::UIElement>()
+                    .map_err(Into::into)
+                    .and_then(|object| set_theme_elevation(&object, 0.0)),
+            ),
+            (Self::Border(object), PropertyId::Elevation, Some(PropertyValue::F64(value))) => Some(
+                object
+                    .value
+                    .cast::<native::UIElement>()
+                    .map_err(Into::into)
+                    .and_then(|object| set_theme_elevation(&object, *value)),
+            ),
+            (Self::Border(object), PropertyId::Cursor, None) => {
+                Some(set_system_cursor(&object.value, None))
+            }
+            (
+                Self::Border(object),
+                PropertyId::Cursor,
+                Some(PropertyValue::InputSystemCursorShape(value)),
+            ) => Some(set_system_cursor(&object.value, Some(*value))),
             (Self::Border(object), PropertyId::CapturePointerOnPress, None) => {
                 object.capture_pointer_on_press.set(false);
                 Some(Ok(()))
