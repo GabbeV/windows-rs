@@ -1787,6 +1787,9 @@ name = "SecondaryButtonText"
 name = "CloseButtonText"
 
 [[objects.properties]]
+name = "DefaultButton"
+
+[[objects.properties]]
 name = "IsPrimaryButtonEnabled"
 
 [[objects.properties]]
