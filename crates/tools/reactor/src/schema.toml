@@ -359,7 +359,7 @@ adapter = "pointer"
 [[objects.events]]
 name = "PointerReleased"
 adapter = "pointer"
-active_properties = ["capture_pointer_on_press", "focus_on_pointer_release"]
+active_properties = ["focus_on_pointer_release"]
 
 [[objects.events]]
 name = "PointerCaptureLost"

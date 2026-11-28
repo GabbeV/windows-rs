@@ -24,6 +24,7 @@ mod sealed {
     pub trait UnitCallback {}
 }
 mod window;
+mod motion;
 
 use std::any::{Any, TypeId};
 use std::cell::{Cell, RefCell};
@@ -102,6 +103,7 @@ pub use reference::{
     AnyElement, CompatibleElementRef, CompositionHostEvent, ElementObservation, ElementRef,
     FocusError, IntegrationError, ReferenceElement, SwapChainPanelBinding, SwapChainPanelEvent,
 };
+pub use motion::{ElementMotion, RenderingSubscription, subscribe_rendering};
 pub use window::*;
 pub use windows_time::{DateTime, TimeSpan};
 

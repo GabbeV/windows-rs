@@ -779,7 +779,6 @@ impl GeneratedHandle {
                                 args,
                                 Some(capture_pointer_on_press_pointer_pressed.get()),
                                 false,
-                                false,
                                 &pending_focus_states_pointer_pressed,
                             ) {
                                 Ok(value) => value,
@@ -816,7 +815,6 @@ impl GeneratedHandle {
                                 &source_pointer_moved,
                                 args,
                                 None,
-                                false,
                                 false,
                                 &pending_focus_states_pointer_moved,
                             ) {
@@ -855,7 +853,6 @@ impl GeneratedHandle {
                                 args,
                                 None,
                                 false,
-                                false,
                                 &pending_focus_states_pointer_entered,
                             ) {
                                 Ok(value) => value,
@@ -893,7 +890,6 @@ impl GeneratedHandle {
                                 args,
                                 None,
                                 false,
-                                false,
                                 &pending_focus_states_pointer_exited,
                             ) {
                                 Ok(value) => value,
@@ -920,8 +916,6 @@ impl GeneratedHandle {
                 let event_queue_pointer_released = Rc::clone(event_queue);
                 let source_pointer_released = value.cast::<native::UIElement>()?;
                 let pending_focus_states_pointer_released = Rc::clone(pending_focus_states);
-                let capture_pointer_on_press_pointer_released =
-                    Rc::clone(&capture_pointer_on_press);
                 let focus_on_pointer_release_pointer_released =
                     Rc::clone(&focus_on_pointer_release);
                 let revoker =
@@ -935,7 +929,6 @@ impl GeneratedHandle {
                                 &source_pointer_released,
                                 args,
                                 None,
-                                capture_pointer_on_press_pointer_released.get(),
                                 focus_on_pointer_release_pointer_released.get(),
                                 &pending_focus_states_pointer_released,
                             ) {

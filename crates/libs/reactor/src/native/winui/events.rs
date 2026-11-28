@@ -632,7 +632,6 @@ impl WinUiAdapter {
         element: &native::UIElement,
         args: Ref<native::PointerRoutedEventArgs>,
         capture_on_press: Option<bool>,
-        release_capture: bool,
         focus_on_release: bool,
         pending_focus_states: &Rc<RefCell<HashMap<ObjectId, ElementFocusState>>>,
     ) -> Result<PointerEventInfo, WinUiError> {
@@ -654,10 +653,6 @@ impl WinUiAdapter {
             .ok()
             .and_then(|captures| captures.IndexOf(&pointer, &mut capture_index).ok())
             .unwrap_or(false);
-        if release_capture {
-            element.ReleasePointerCapture(&pointer)?;
-        }
-
         if focus_on_release {
             let element = element.clone();
             let pending_focus_states = Rc::clone(pending_focus_states);

@@ -1423,11 +1423,6 @@ fn generate_native(schema: &Schema, metadata: &tool_reactor_metadata::MetadataRe
                         } else {
                             "None"
                         };
-                        let release_capture = if event.name == "PointerReleased" {
-                            "capture_pointer_on_press_pointer_released.get()"
-                        } else {
-                            "false"
-                        };
                         let focus_on_release = if event.name == "PointerReleased" {
                             "focus_on_pointer_release_pointer_released.get()"
                         } else {
@@ -1435,7 +1430,7 @@ fn generate_native(schema: &Schema, metadata: &tool_reactor_metadata::MetadataRe
                         };
                         output.push_str(&format!(
                             "let value = match WinUiAdapter::pointer_event_info(\
-                             object, &source_{field}, args, {capture_on_press}, {release_capture}, \
+                             object, &source_{field}, args, {capture_on_press}, \
                              {focus_on_release}, &pending_focus_states_{field}) {{ \
                              Ok(value) => value, Err(error) => {{ \
                              report_error(error.into()); return; }} }};\n\

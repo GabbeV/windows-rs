@@ -1628,6 +1628,19 @@ impl Canvas {
             .ok()
         })
     }
+    pub(crate) fn SetZIndex<P0>(element: P0, value: i32) -> windows_core::Result<()>
+    where
+        P0: windows_core::Param<UIElement>,
+    {
+        Self::ICanvasStatics(|this| unsafe {
+            (windows_core::Interface::vtable(this).SetZIndex)(
+                windows_core::Interface::as_raw(this),
+                element.param().abi(),
+                value,
+            )
+            .ok()
+        })
+    }
     fn ICanvasFactory<R, F: FnOnce(&ICanvasFactory) -> windows_core::Result<R>>(
         callback: F,
     ) -> windows_core::Result<R> {
@@ -7322,6 +7335,13 @@ pub struct ICanvasStatics_Vtbl {
         *mut core::ffi::c_void,
         *mut core::ffi::c_void,
         f64,
+    ) -> windows_core::HRESULT,
+    ZIndexProperty: usize,
+    GetZIndex: usize,
+    pub SetZIndex: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
+        i32,
     ) -> windows_core::HRESULT,
 }
 windows_core::imp::define_interface!(
@@ -21078,6 +21098,27 @@ impl IUIElement {
             .ok()
         }
     }
+    pub(crate) fn SetTranslation(&self, value: Vector3) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetTranslation)(
+                windows_core::Interface::as_raw(self),
+                value,
+            )
+            .ok()
+        }
+    }
+    pub(crate) fn SetTranslationTransition<P0>(&self, value: P0) -> windows_core::Result<()>
+    where
+        P0: windows_core::Param<Vector3Transition>,
+    {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetTranslationTransition)(
+                windows_core::Interface::as_raw(self),
+                value.param().abi(),
+            )
+            .ok()
+        }
+    }
     pub(crate) fn SetScale(&self, value: Vector3) -> windows_core::Result<()> {
         unsafe {
             (windows_core::Interface::vtable(self).SetScale)(
@@ -21648,18 +21689,6 @@ impl IUIElement {
             .map(|| result__)
         }
     }
-    pub(crate) fn ReleasePointerCapture<P0>(&self, value: P0) -> windows_core::Result<()>
-    where
-        P0: windows_core::Param<Pointer>,
-    {
-        unsafe {
-            (windows_core::Interface::vtable(self).ReleasePointerCapture)(
-                windows_core::Interface::as_raw(self),
-                value.param().abi(),
-            )
-            .ok()
-        }
-    }
     pub(crate) fn UpdateLayout(&self) -> windows_core::Result<()> {
         unsafe {
             (windows_core::Interface::vtable(self).UpdateLayout)(windows_core::Interface::as_raw(
@@ -21786,9 +21815,13 @@ pub struct IUIElement_Vtbl {
         *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
     Translation: usize,
-    SetTranslation: usize,
+    pub SetTranslation:
+        unsafe extern "system" fn(*mut core::ffi::c_void, Vector3) -> windows_core::HRESULT,
     TranslationTransition: usize,
-    SetTranslationTransition: usize,
+    pub SetTranslationTransition: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
     Rotation: usize,
     SetRotation: usize,
     RotationTransition: usize,
@@ -22005,10 +22038,7 @@ pub struct IUIElement_Vtbl {
         *mut core::ffi::c_void,
         *mut bool,
     ) -> windows_core::HRESULT,
-    pub ReleasePointerCapture: unsafe extern "system" fn(
-        *mut core::ffi::c_void,
-        *mut core::ffi::c_void,
-    ) -> windows_core::HRESULT,
+    ReleasePointerCapture: usize,
     ReleasePointerCaptures: usize,
     AddHandler: usize,
     RemoveHandler: usize,

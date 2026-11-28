@@ -568,6 +568,16 @@ impl Adapter for WinUiAdapter {
                     },
                 );
             }
+            ImperativeRequest::GetElementMotion { object, completion } => {
+                let result = match self.handles.get(&object) {
+                    Some(Handle::Generated(GeneratedHandle::Grid(control))) => {
+                        ElementMotion::new(control)
+                            .map_err(|error| IntegrationError::Native(error.code().0))
+                    }
+                    _ => Err(IntegrationError::Unavailable),
+                };
+                completion.call(result);
+            }
             ImperativeRequest::ObserveCompositionHost {
                 object,
                 observation,

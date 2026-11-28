@@ -310,6 +310,19 @@ impl ElementRef<Image> {
 }
 
 impl ElementRef<Grid> {
+    /// Obtain a UI-thread handle for render-only updates of the mounted grid.
+    /// The handle is tied to this native element, so reacquire it after remounting.
+    #[must_use]
+    pub fn request_motion(
+        &self,
+        completion: impl Fn(Result<ElementMotion, IntegrationError>) + 'static,
+    ) -> bool {
+        self.enqueue(move |object, binding, target| ImperativeRequest::GetElementMotion {
+            object,
+            completion: current_completion(target, binding, completion),
+        })
+    }
+
     #[must_use]
     pub fn observe_composition_host(
         &self,
@@ -664,6 +677,10 @@ pub enum ImperativeRequest {
         observation: u64,
         callback: Callback<CompositionHostEvent>,
     },
+    GetElementMotion {
+        object: ObjectId,
+        completion: Callback<Result<ElementMotion, IntegrationError>>,
+    },
     RevokeObservation {
         object: ObjectId,
         observation: u64,
@@ -707,6 +724,9 @@ impl ImperativeRequest {
                 completion.call(Err(IntegrationError::Unavailable));
             }
             Self::InitializeWebView2 { completion, .. } => {
+                completion.call(Err(IntegrationError::Unavailable));
+            }
+            Self::GetElementMotion { completion, .. } => {
                 completion.call(Err(IntegrationError::Unavailable));
             }
 
