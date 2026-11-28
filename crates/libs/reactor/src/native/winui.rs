@@ -1523,7 +1523,9 @@ fn set_system_cursor(
     shape: Option<InputSystemCursorShape>,
 ) -> Result<(), WinUiError> {
     let cursor = shape.map(native::InputSystemCursor::Create).transpose()?;
-    let cursor = cursor.map(|cursor| cursor.cast::<native::InputCursor>()).transpose()?;
+    let cursor = cursor
+        .map(|cursor| cursor.cast::<native::InputCursor>())
+        .transpose()?;
     element
         .cast::<native::IUIElementProtected>()?
         .SetProtectedCursor(cursor.as_ref())?;
@@ -1534,7 +1536,9 @@ fn set_theme_elevation(element: &native::UIElement, elevation: f64) -> Result<()
     let shadow = (elevation > 0.0)
         .then(native::ThemeShadow::new)
         .transpose()?;
-    let shadow = shadow.map(|shadow| shadow.cast::<native::Shadow>()).transpose()?;
+    let shadow = shadow
+        .map(|shadow| shadow.cast::<native::Shadow>())
+        .transpose()?;
     element.SetShadow(shadow.as_ref())?;
     let mut translation = element.Translation()?;
     translation.z = elevation as f32;
