@@ -1941,3 +1941,20 @@ reference = true
 [[objects]]
 name = "SwapChainPanel"
 reference = true
+
+[[objects]]
+name = "SystemBackdropElement"
+
+[[objects.properties]]
+name = "SystemBackdrop"
+method = "backdrop"
+adapter = "system_backdrop"
+
+[[objects.properties]]
+name = "IsHitTestVisible"
+default = "true"
+
+[[objects.properties]]
+name = "CornerRadius"
+default = "default"
+validation = "finite_non_negative"

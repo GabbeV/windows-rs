@@ -1081,6 +1081,7 @@ impl From<usize> for Key {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum PropertyValue {
+    BackdropMaterial(BackdropMaterial),
     String(Rc<str>),
     Bool(bool),
     Brush(Brush),

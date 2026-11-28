@@ -617,6 +617,7 @@ enum GeneratedHandle {
     RichTextBlock(native::RichTextBlock),
     WebView2(native::WebView2),
     SwapChainPanel(native::SwapChainPanel),
+    SystemBackdropElement(native::SystemBackdropElement),
 }
 impl GeneratedHandle {
     fn create(
@@ -3041,6 +3042,9 @@ impl GeneratedHandle {
             ObjectType::RichTextBlock => Self::RichTextBlock(native::RichTextBlock::new()?),
             ObjectType::WebView2 => Self::WebView2(native::WebView2::new()?),
             ObjectType::SwapChainPanel => Self::SwapChainPanel(native::SwapChainPanel::new()?),
+            ObjectType::SystemBackdropElement => {
+                Self::SystemBackdropElement(native::SystemBackdropElement::new()?)
+            }
             _ => return Ok(None),
         }))
     }
@@ -3122,6 +3126,7 @@ impl GeneratedHandle {
             Self::RichTextBlock(_) => ObjectType::RichTextBlock,
             Self::WebView2(_) => ObjectType::WebView2,
             Self::SwapChainPanel(_) => ObjectType::SwapChainPanel,
+            Self::SystemBackdropElement(_) => ObjectType::SystemBackdropElement,
         }
     }
     fn ui_element(&self) -> Result<native::UIElement, WinUiError> {
@@ -3202,6 +3207,7 @@ impl GeneratedHandle {
             Self::RichTextBlock(value) => Ok(value.cast()?),
             Self::WebView2(value) => Ok(value.cast()?),
             Self::SwapChainPanel(value) => Ok(value.cast()?),
+            Self::SystemBackdropElement(value) => Ok(value.cast()?),
         }
     }
     fn owned_collection(
@@ -9266,6 +9272,55 @@ impl GeneratedHandle {
                 PropertyId::FontSize,
                 Some(PropertyValue::F64(value)),
             ) => Some(object.SetFontSize(*value).map_err(Into::into)),
+            (Self::SystemBackdropElement(object), PropertyId::SystemBackdrop, None) => Some(
+                object
+                    .SetSystemBackdrop(None::<&native::SystemBackdrop>)
+                    .map_err(Into::into),
+            ),
+            (
+                Self::SystemBackdropElement(object),
+                PropertyId::SystemBackdrop,
+                Some(PropertyValue::BackdropMaterial(value)),
+            ) => Some(
+                system_backdrop(*value)
+                    .and_then(|backdrop| object.SetSystemBackdrop(backdrop.as_ref()))
+                    .map_err(Into::into),
+            ),
+            (Self::SystemBackdropElement(object), PropertyId::IsHitTestVisible, None) => Some(
+                object
+                    .cast::<native::IUIElement>()
+                    .map_err(Into::into)
+                    .and_then(|object| object.SetIsHitTestVisible(true).map_err(Into::into)),
+            ),
+            (
+                Self::SystemBackdropElement(object),
+                PropertyId::IsHitTestVisible,
+                Some(PropertyValue::Bool(value)),
+            ) => Some(
+                object
+                    .cast::<native::IUIElement>()
+                    .map_err(Into::into)
+                    .and_then(|object| object.SetIsHitTestVisible(*value).map_err(Into::into)),
+            ),
+            (Self::SystemBackdropElement(object), PropertyId::CornerRadius, None) => Some(
+                object
+                    .SetCornerRadius(native::CornerRadius::default())
+                    .map_err(Into::into),
+            ),
+            (
+                Self::SystemBackdropElement(object),
+                PropertyId::CornerRadius,
+                Some(PropertyValue::CornerRadius(value)),
+            ) => Some(
+                object
+                    .SetCornerRadius(native::CornerRadius {
+                        top_left: value.top_left,
+                        top_right: value.top_right,
+                        bottom_right: value.bottom_right,
+                        bottom_left: value.bottom_left,
+                    })
+                    .map_err(Into::into),
+            ),
             _ => None,
         }
     }

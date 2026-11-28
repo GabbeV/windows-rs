@@ -1662,6 +1662,21 @@ pub fn cases() -> Vec<CoverageCase> {
             set: coverage_330_set,
             clear: coverage_330_clear,
         },
+        CoverageCase {
+            contract: "SystemBackdropElement.SystemBackdrop",
+            set: coverage_331_set,
+            clear: coverage_331_clear,
+        },
+        CoverageCase {
+            contract: "SystemBackdropElement.IsHitTestVisible",
+            set: coverage_332_set,
+            clear: coverage_332_clear,
+        },
+        CoverageCase {
+            contract: "SystemBackdropElement.CornerRadius",
+            set: coverage_333_set,
+            clear: coverage_333_clear,
+        },
     ]
 }
 fn coverage_0_set() -> View {
@@ -3744,4 +3759,28 @@ fn coverage_330_set() -> View {
 }
 fn coverage_330_clear() -> View {
     RichTextBlock::new().into()
+}
+fn coverage_331_set() -> View {
+    SystemBackdropElement::new()
+        .backdrop(BackdropMaterial::Mica)
+        .into()
+}
+fn coverage_331_clear() -> View {
+    SystemBackdropElement::new().into()
+}
+fn coverage_332_set() -> View {
+    SystemBackdropElement::new()
+        .is_hit_test_visible(false)
+        .into()
+}
+fn coverage_332_clear() -> View {
+    SystemBackdropElement::new().into()
+}
+fn coverage_333_set() -> View {
+    SystemBackdropElement::new()
+        .corner_radius(CornerRadius::uniform(1.0))
+        .into()
+}
+fn coverage_333_clear() -> View {
+    SystemBackdropElement::new().into()
 }

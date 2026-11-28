@@ -18572,6 +18572,69 @@ pub struct ISystemBackdrop_Vtbl {
     pub base__: windows_core::IInspectable_Vtbl,
 }
 windows_core::imp::define_interface!(
+    ISystemBackdropElement,
+    ISystemBackdropElement_Vtbl,
+    0x6e741848_7dc4_5fe1_9bfb_942249e62ae1
+);
+impl windows_core::RuntimeType for ISystemBackdropElement {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+impl ISystemBackdropElement {
+    pub(crate) fn SetSystemBackdrop<P0>(&self, value: P0) -> windows_core::Result<()>
+    where
+        P0: windows_core::Param<SystemBackdrop>,
+    {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetSystemBackdrop)(
+                windows_core::Interface::as_raw(self),
+                value.param().abi(),
+            )
+            .ok()
+        }
+    }
+    pub(crate) fn SetCornerRadius(&self, value: CornerRadius) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetCornerRadius)(
+                windows_core::Interface::as_raw(self),
+                value,
+            )
+            .ok()
+        }
+    }
+}
+#[repr(C)]
+pub struct ISystemBackdropElement_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+    SystemBackdrop: usize,
+    pub SetSystemBackdrop: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+    CornerRadius: usize,
+    pub SetCornerRadius:
+        unsafe extern "system" fn(*mut core::ffi::c_void, CornerRadius) -> windows_core::HRESULT,
+}
+windows_core::imp::define_interface!(
+    ISystemBackdropElementFactory,
+    ISystemBackdropElementFactory_Vtbl,
+    0x7937bec0_7c3c_5ba9_9f3c_33cbc7d72fe0
+);
+impl windows_core::RuntimeType for ISystemBackdropElementFactory {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_interface::<Self>();
+}
+#[repr(C)]
+pub struct ISystemBackdropElementFactory_Vtbl {
+    pub base__: windows_core::IInspectable_Vtbl,
+    pub CreateInstance: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+}
+windows_core::imp::define_interface!(
     ITabView,
     ITabView_Vtbl,
     0x07b509e1_1d38_551b_95f4_4732b049f6a6
@@ -21173,6 +21236,15 @@ impl IUIElement {
             .ok()
         }
     }
+    pub(crate) fn SetIsHitTestVisible(&self, value: bool) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetIsHitTestVisible)(
+                windows_core::Interface::as_raw(self),
+                value,
+            )
+            .ok()
+        }
+    }
     pub(crate) fn SetTransitions<P0>(&self, value: P0) -> windows_core::Result<()>
     where
         P0: windows_core::Param<TransitionCollection>,
@@ -21888,7 +21960,8 @@ pub struct IUIElement_Vtbl {
     RenderTransformOrigin: usize,
     SetRenderTransformOrigin: usize,
     IsHitTestVisible: usize,
-    SetIsHitTestVisible: usize,
+    pub SetIsHitTestVisible:
+        unsafe extern "system" fn(*mut core::ffi::c_void, bool) -> windows_core::HRESULT,
     Visibility: usize,
     SetVisibility: usize,
     RenderSize: usize,
@@ -29927,6 +30000,65 @@ impl windows_core::RuntimeName for SystemBackdrop {
 }
 unsafe impl Send for SystemBackdrop {}
 unsafe impl Sync for SystemBackdrop {}
+#[repr(transparent)]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SystemBackdropElement(windows_core::IUnknown);
+windows_core::imp::interface_hierarchy!(
+    SystemBackdropElement,
+    windows_core::IUnknown,
+    windows_core::IInspectable
+);
+windows_core::imp::required_hierarchy!(
+    SystemBackdropElement,
+    FrameworkElement,
+    UIElement,
+    DependencyObject
+);
+impl SystemBackdropElement {
+    pub(crate) fn new() -> windows_core::Result<Self> {
+        Self::ISystemBackdropElementFactory(|this| unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(this).CreateInstance)(
+                windows_core::Interface::as_raw(this),
+                core::ptr::null_mut(),
+                core::ptr::null_mut(),
+                &mut result__,
+            )
+            .and_then(|| windows_core::imp::Type::from_abi(result__))
+        })
+    }
+    fn ISystemBackdropElementFactory<
+        R,
+        F: FnOnce(&ISystemBackdropElementFactory) -> windows_core::Result<R>,
+    >(
+        callback: F,
+    ) -> windows_core::Result<R> {
+        static SHARED: windows_core::imp::FactoryCache<
+            SystemBackdropElement,
+            ISystemBackdropElementFactory,
+        > = windows_core::imp::FactoryCache::new();
+        SHARED.call(callback)
+    }
+}
+impl windows_core::RuntimeType for SystemBackdropElement {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::for_class::<Self, ISystemBackdropElement>();
+}
+unsafe impl windows_core::Interface for SystemBackdropElement {
+    type Vtable = <ISystemBackdropElement as windows_core::Interface>::Vtable;
+    const IID: windows_core::GUID = <ISystemBackdropElement as windows_core::Interface>::IID;
+}
+impl core::ops::Deref for SystemBackdropElement {
+    type Target = ISystemBackdropElement;
+    fn deref(&self) -> &Self::Target {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl windows_core::RuntimeName for SystemBackdropElement {
+    const NAME: &'static str = "Microsoft.UI.Xaml.Controls.SystemBackdropElement";
+}
+unsafe impl Send for SystemBackdropElement {}
+unsafe impl Sync for SystemBackdropElement {}
 #[repr(transparent)]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TabView(windows_core::IUnknown);

@@ -82,6 +82,7 @@ pub enum ObjectType {
     RichTextBlock,
     WebView2,
     SwapChainPanel,
+    SystemBackdropElement,
 }
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub enum PropertyId {
@@ -161,6 +162,7 @@ pub enum PropertyId {
     IsExpanded,
     IsGroupLabelVisible,
     IsHexInputVisible,
+    IsHitTestVisible,
     IsIndeterminate,
     IsLightDismissEnabled,
     IsOn,
@@ -239,6 +241,7 @@ pub enum PropertyId {
     Style,
     Subtitle,
     Symbol,
+    SystemBackdrop,
     Tag,
     Text,
     TextTrimming,
@@ -365,6 +368,7 @@ pub struct EventContract {
 pub enum ValueType {
     String,
     Bool,
+    BackdropMaterial,
     Brush,
     ButtonStyle,
     ContentDialogResult,
@@ -511,6 +515,7 @@ pub fn object_category(kind: ObjectType) -> ObjectCategory {
         ObjectType::RichTextBlock => ObjectCategory::Visual,
         ObjectType::WebView2 => ObjectCategory::Visual,
         ObjectType::SwapChainPanel => ObjectCategory::Visual,
+        ObjectType::SystemBackdropElement => ObjectCategory::Visual,
     }
 }
 pub fn selection_contract(kind: ObjectType) -> Option<SelectionContract> {
@@ -898,6 +903,7 @@ pub fn event_contracts(kind: ObjectType) -> &'static [EventContract] {
         ObjectType::RichTextBlock => &[],
         ObjectType::WebView2 => &[],
         ObjectType::SwapChainPanel => &[],
+        ObjectType::SystemBackdropElement => &[],
     }
 }
 pub fn property_contract(kind: ObjectType, id: PropertyId) -> Option<PropertyContract> {
@@ -2346,6 +2352,20 @@ pub fn property_contract(kind: ObjectType, id: PropertyId) -> Option<PropertyCon
             id,
             value: ValueType::F64,
         }),
+        (ObjectType::SystemBackdropElement, PropertyId::SystemBackdrop) => Some(PropertyContract {
+            id,
+            value: ValueType::BackdropMaterial,
+        }),
+        (ObjectType::SystemBackdropElement, PropertyId::IsHitTestVisible) => {
+            Some(PropertyContract {
+                id,
+                value: ValueType::Bool,
+            })
+        }
+        (ObjectType::SystemBackdropElement, PropertyId::CornerRadius) => Some(PropertyContract {
+            id,
+            value: ValueType::CornerRadius,
+        }),
         _ => None,
     }
 }
@@ -2643,6 +2663,9 @@ pub(crate) fn property_order(kind: ObjectType, id: PropertyId) -> usize {
         (ObjectType::RichTextBlock, PropertyId::IsTextSelectionEnabled) => 27,
         (ObjectType::RichTextBlock, PropertyId::TextWrapping) => 28,
         (ObjectType::RichTextBlock, PropertyId::FontSize) => 29,
+        (ObjectType::SystemBackdropElement, PropertyId::SystemBackdrop) => 26,
+        (ObjectType::SystemBackdropElement, PropertyId::IsHitTestVisible) => 27,
+        (ObjectType::SystemBackdropElement, PropertyId::CornerRadius) => 28,
         _ => usize::MAX,
     }
 }
@@ -2729,6 +2752,7 @@ pub(crate) const ALL_OBJECT_TYPES: &[ObjectType] = &[
     ObjectType::RichTextBlock,
     ObjectType::WebView2,
     ObjectType::SwapChainPanel,
+    ObjectType::SystemBackdropElement,
 ];
 #[cfg(any(test, feature = "test"))]
 pub(crate) const ALL_PROPERTY_IDS: &[PropertyId] = &[
@@ -2808,6 +2832,7 @@ pub(crate) const ALL_PROPERTY_IDS: &[PropertyId] = &[
     PropertyId::IsExpanded,
     PropertyId::IsGroupLabelVisible,
     PropertyId::IsHexInputVisible,
+    PropertyId::IsHitTestVisible,
     PropertyId::IsIndeterminate,
     PropertyId::IsLightDismissEnabled,
     PropertyId::IsOn,
@@ -2886,6 +2911,7 @@ pub(crate) const ALL_PROPERTY_IDS: &[PropertyId] = &[
     PropertyId::Style,
     PropertyId::Subtitle,
     PropertyId::Symbol,
+    PropertyId::SystemBackdrop,
     PropertyId::Tag,
     PropertyId::Text,
     PropertyId::TextTrimming,
@@ -2988,6 +3014,7 @@ fn object_index(kind: ObjectType) -> usize {
         ObjectType::RichTextBlock => 78,
         ObjectType::WebView2 => 79,
         ObjectType::SwapChainPanel => 80,
+        ObjectType::SystemBackdropElement => 81,
     }
 }
 #[cfg(any(test, feature = "test"))]
@@ -3641,5 +3668,6 @@ pub fn relation_contracts(kind: ObjectType) -> &'static [RelationContract] {
         ObjectType::RichTextBlock => &[],
         ObjectType::WebView2 => &[],
         ObjectType::SwapChainPanel => &[],
+        ObjectType::SystemBackdropElement => &[],
     }
 }

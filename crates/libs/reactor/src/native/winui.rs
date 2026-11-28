@@ -1546,6 +1546,25 @@ fn set_theme_elevation(element: &native::UIElement, elevation: f64) -> Result<()
     Ok(())
 }
 
+fn system_backdrop(
+    material: BackdropMaterial,
+) -> windows_core::Result<Option<native::SystemBackdrop>> {
+    let backdrop = match material {
+        BackdropMaterial::None => return Ok(None),
+        BackdropMaterial::Mica | BackdropMaterial::MicaAlt => {
+            let mica = native::MicaBackdrop::new()?;
+            mica.SetKind(if material == BackdropMaterial::Mica {
+                native::MicaKind::Base
+            } else {
+                native::MicaKind::BaseAlt
+            })?;
+            mica.cast()?
+        }
+        BackdropMaterial::Acrylic => native::DesktopAcrylicBackdrop::new()?.cast()?,
+    };
+    Ok(Some(backdrop))
+}
+
 fn set_scale_transition(
     element: &native::UIElement,
     duration: Option<Duration>,
@@ -1937,26 +1956,7 @@ impl NativeWindow {
         };
 
         if changes.backdrop {
-            match visuals.backdrop {
-                WindowBackdrop::None => {
-                    window_2.SetSystemBackdrop(None::<&native::SystemBackdrop>)?;
-                }
-                WindowBackdrop::Mica | WindowBackdrop::MicaAlt => {
-                    let mica = native::MicaBackdrop::new()?;
-                    mica.SetKind(match visuals.backdrop {
-                        WindowBackdrop::Mica => native::MicaKind::Base,
-                        WindowBackdrop::MicaAlt => native::MicaKind::BaseAlt,
-                        _ => unreachable!(),
-                    })?;
-                    let backdrop: native::SystemBackdrop = mica.cast()?;
-                    window_2.SetSystemBackdrop(&backdrop)?;
-                }
-                WindowBackdrop::Acrylic => {
-                    let backdrop: native::SystemBackdrop =
-                        native::DesktopAcrylicBackdrop::new()?.cast()?;
-                    window_2.SetSystemBackdrop(&backdrop)?;
-                }
-            }
+            window_2.SetSystemBackdrop(system_backdrop(visuals.backdrop)?.as_ref())?;
         }
 
         if changes.theme {

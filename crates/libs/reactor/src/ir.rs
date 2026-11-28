@@ -347,6 +347,7 @@ pub(crate) fn validate_property(kind: ObjectType, property: &Property) -> Result
         (ValueType::String, PropertyValue::String(_))
         | (ValueType::Bool, PropertyValue::Bool(_))
         | (ValueType::Brush, PropertyValue::Brush(_))
+        | (ValueType::BackdropMaterial, PropertyValue::BackdropMaterial(_))
         | (ValueType::ButtonStyle, PropertyValue::ButtonStyle(_))
         | (ValueType::Color, PropertyValue::Color(_))
         | (ValueType::CornerRadius, PropertyValue::CornerRadius(_))

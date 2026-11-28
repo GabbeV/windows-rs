@@ -1,14 +1,16 @@
 use super::*;
 
-/// Material used behind a window's content.
+/// System backdrop material for a window or a backdrop element.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-pub enum WindowBackdrop {
+pub enum BackdropMaterial {
     #[default]
     None,
     Mica,
     MicaAlt,
     Acrylic,
 }
+
+pub type WindowBackdrop = BackdropMaterial;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum WindowTheme {

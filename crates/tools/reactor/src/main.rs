@@ -193,6 +193,7 @@ enum PropertyAdapter {
     RichEditText,
     RichTextBlocks,
     SelectionIndex,
+    SystemBackdrop,
     SystemCursor,
     ThemeBrush,
     ThemeElevation,
@@ -220,6 +221,7 @@ impl PropertyAdapter {
             Self::ResourceStyle => "ButtonStyle",
             Self::RichTextBlocks => "RichText",
             Self::SelectionIndex => "SelectionIndex",
+            Self::SystemBackdrop => "BackdropMaterial",
             Self::SystemCursor => "InputSystemCursorShape",
             Self::ThemeBrush => "Brush",
             Self::ThemeTransitions => "ThemeTransitions",
@@ -2511,6 +2513,14 @@ fn emit_native_property_arms(
         }
         return;
     }
+    if adapter == Some(PropertyAdapter::SystemBackdrop) {
+        output.push_str(&format!(
+            "{pattern}None) => Some({target}.SetSystemBackdrop(None::<&native::SystemBackdrop>).map_err(Into::into)),\n\
+             {pattern}Some(PropertyValue::BackdropMaterial(value))) => \
+             Some(system_backdrop(*value).and_then(|backdrop| {target}.SetSystemBackdrop(backdrop.as_ref())).map_err(Into::into)),\n"
+        ));
+        return;
+    }
     if adapter == Some(PropertyAdapter::SystemCursor) {
         output.push_str(&format!(
             "{pattern}None) => Some(set_system_cursor(&{target}, None)),\n\
@@ -2845,6 +2855,7 @@ fn generate(schema: &Schema, metadata: &tool_reactor_metadata::MetadataResolver)
          pub enum ValueType {\n\
              String,\n\
              Bool,\n\
+             BackdropMaterial,\n\
              Brush,\n\
              ButtonStyle,\n\
              ContentDialogResult,\n\
@@ -3830,6 +3841,7 @@ fn property_value_parts(value: &str, name: &str) -> String {
     match value {
         "String" => format!("PropertyValue::String(Rc::from({name}.as_ref()))"),
         "Bool" => format!("PropertyValue::Bool({name})"),
+        "BackdropMaterial" => format!("PropertyValue::BackdropMaterial({name})"),
         "Brush" => format!("PropertyValue::Brush({name}.into())"),
         "ButtonStyle" => format!("PropertyValue::ButtonStyle({name})"),
         "Color" => format!("PropertyValue::Color({name})"),
@@ -4067,6 +4079,7 @@ fn live_property_sample(
             _ => "true".to_string(),
         },
         "F64" if name == "Opacity" => "0.5".to_string(),
+        "BackdropMaterial" => "BackdropMaterial::Mica".to_string(),
         "F64" => "1.0".to_string(),
         "I32" => "1".to_string(),
         "Icon" => "Symbol::Previous".to_string(),
@@ -4154,6 +4167,7 @@ fn is_builtin_value(value: &str) -> bool {
         value,
         "String"
             | "Bool"
+            | "BackdropMaterial"
             | "Brush"
             | "ButtonStyle"
             | "Color"
