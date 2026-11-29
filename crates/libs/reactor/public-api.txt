@@ -163,6 +163,9 @@ pub windows_reactor::NavigationViewPaneDisplayMode::Left
 pub windows_reactor::NavigationViewPaneDisplayMode::LeftCompact
 pub windows_reactor::NavigationViewPaneDisplayMode::LeftMinimal
 pub windows_reactor::NavigationViewPaneDisplayMode::Top
+#[non_exhaustive] pub enum windows_reactor::OpticalMarginAlignment
+pub windows_reactor::OpticalMarginAlignment::None
+pub windows_reactor::OpticalMarginAlignment::TrimSideBearings
 #[non_exhaustive] pub enum windows_reactor::Orientation
 pub windows_reactor::Orientation::Horizontal
 pub windows_reactor::Orientation::Vertical
@@ -3681,6 +3684,7 @@ pub fn windows_reactor::TextBlock::min_height(self, f64) -> Self
 pub fn windows_reactor::TextBlock::min_width(self, f64) -> Self
 pub fn windows_reactor::TextBlock::new() -> Self
 pub fn windows_reactor::TextBlock::opacity(self, f64) -> Self
+pub fn windows_reactor::TextBlock::optical_margin_alignment(self, windows_reactor::OpticalMarginAlignment) -> Self
 pub fn windows_reactor::TextBlock::padding(self, impl core::convert::Into<windows_reactor::Thickness>) -> Self
 pub fn windows_reactor::TextBlock::relative_align_bottom(self) -> Self
 pub fn windows_reactor::TextBlock::relative_align_horizontal_center(self) -> Self

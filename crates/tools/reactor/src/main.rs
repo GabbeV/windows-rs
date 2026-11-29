@@ -4112,6 +4112,7 @@ fn live_property_sample(
         "NumberBoxSpinButtonPlacementMode" => {
             "NumberBoxSpinButtonPlacementMode::Inline".to_string()
         }
+        "OpticalMarginAlignment" => "OpticalMarginAlignment::TrimSideBearings".to_string(),
         "Orientation" => "Orientation::Horizontal".to_string(),
         "PasswordRevealMode" => "PasswordRevealMode::Visible".to_string(),
         "ScrollBarVisibility" => "ScrollBarVisibility::Visible".to_string(),

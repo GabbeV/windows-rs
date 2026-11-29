@@ -171,6 +171,9 @@ validation = "non_negative"
 [[objects.properties]]
 name = "TextLineBounds"
 
+[[objects.properties]]
+name = "OpticalMarginAlignment"
+
 [[objects]]
 name = "TextBox"
 enabled = true

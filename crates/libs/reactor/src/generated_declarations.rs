@@ -266,6 +266,26 @@ impl NumberBoxSpinButtonPlacementMode {
 }
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OpticalMarginAlignment {
+    None,
+    TrimSideBearings,
+}
+impl OpticalMarginAlignment {
+    pub(crate) fn property_value(self) -> PropertyValue {
+        match self {
+            Self::None => PropertyValue::Enum {
+                kind: "OpticalMarginAlignment",
+                variant: "None",
+            },
+            Self::TrimSideBearings => PropertyValue::Enum {
+                kind: "OpticalMarginAlignment",
+                variant: "TrimSideBearings",
+            },
+        }
+    }
+}
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Orientation {
     Vertical,
     Horizontal,
@@ -1953,6 +1973,16 @@ impl TextBlock {
         self.0 = self.0.property(
             PropertyId::TextLineBounds,
             text_line_bounds.property_value(),
+        );
+        self
+    }
+    pub fn optical_margin_alignment(
+        mut self,
+        optical_margin_alignment: OpticalMarginAlignment,
+    ) -> Self {
+        self.0 = self.0.property(
+            PropertyId::OpticalMarginAlignment,
+            optical_margin_alignment.property_value(),
         );
         self
     }

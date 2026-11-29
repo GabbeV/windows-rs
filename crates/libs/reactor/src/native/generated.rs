@@ -4807,6 +4807,32 @@ impl GeneratedHandle {
                     })
                     .map_err(Into::into),
             ),
+            (Self::TextBlock(object), PropertyId::OpticalMarginAlignment, None) => Some(
+                object
+                    .cast::<native::IDependencyObject>()
+                    .map_err(Into::into)
+                    .and_then(|object| {
+                        native::TextBlock::OpticalMarginAlignmentProperty()
+                            .map_err(Into::into)
+                            .and_then(|property| object.ClearValue(&property).map_err(Into::into))
+                    }),
+            ),
+            (
+                Self::TextBlock(object),
+                PropertyId::OpticalMarginAlignment,
+                Some(PropertyValue::Enum {
+                    kind: "OpticalMarginAlignment",
+                    variant,
+                }),
+            ) => Some(
+                object
+                    .SetOpticalMarginAlignment(match *variant {
+                        "None" => native::OpticalMarginAlignment::None,
+                        "TrimSideBearings" => native::OpticalMarginAlignment::TrimSideBearings,
+                        _ => unreachable!("validated enum variant"),
+                    })
+                    .map_err(Into::into),
+            ),
             (Self::Button(object), PropertyId::Background, None) => Some(
                 object
                     .value

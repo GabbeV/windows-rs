@@ -200,6 +200,7 @@ pub enum PropertyId {
     Opacity,
     OpacityTransition,
     OpenPaneLength,
+    OpticalMarginAlignment,
     Orientation,
     Padding,
     PaneDisplayMode,
@@ -1170,6 +1171,13 @@ pub fn property_contract(kind: ObjectType, id: PropertyId) -> Option<PropertyCon
             value: ValueType::Enum {
                 kind: "TextLineBounds",
                 variants: &["Full", "TrimToCapHeight", "TrimToBaseline", "Tight"],
+            },
+        }),
+        (ObjectType::TextBlock, PropertyId::OpticalMarginAlignment) => Some(PropertyContract {
+            id,
+            value: ValueType::Enum {
+                kind: "OpticalMarginAlignment",
+                variants: &["None", "TrimSideBearings"],
             },
         }),
         (ObjectType::TextBox, PropertyId::Text) => Some(PropertyContract {
@@ -2420,6 +2428,7 @@ pub(crate) fn property_order(kind: ObjectType, id: PropertyId) -> usize {
         (ObjectType::TextBlock, PropertyId::TextTrimming) => 33,
         (ObjectType::TextBlock, PropertyId::MaxLines) => 34,
         (ObjectType::TextBlock, PropertyId::TextLineBounds) => 35,
+        (ObjectType::TextBlock, PropertyId::OpticalMarginAlignment) => 36,
         (ObjectType::TextBox, PropertyId::Text) => 26,
         (ObjectType::TextBox, PropertyId::PlaceholderText) => 27,
         (ObjectType::TextBox, PropertyId::AcceptsReturn) => 28,
@@ -2879,6 +2888,7 @@ pub(crate) const ALL_PROPERTY_IDS: &[PropertyId] = &[
     PropertyId::Opacity,
     PropertyId::OpacityTransition,
     PropertyId::OpenPaneLength,
+    PropertyId::OpticalMarginAlignment,
     PropertyId::Orientation,
     PropertyId::Padding,
     PropertyId::PaneDisplayMode,

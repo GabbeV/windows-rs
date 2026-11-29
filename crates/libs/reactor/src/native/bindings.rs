@@ -19510,6 +19510,18 @@ impl ITextBlock {
             .ok()
         }
     }
+    pub(crate) fn SetOpticalMarginAlignment(
+        &self,
+        value: OpticalMarginAlignment,
+    ) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetOpticalMarginAlignment)(
+                windows_core::Interface::as_raw(self),
+                value,
+            )
+            .ok()
+        }
+    }
 }
 #[repr(C)]
 pub struct ITextBlock_Vtbl {
@@ -19575,6 +19587,11 @@ pub struct ITextBlock_Vtbl {
     TextLineBounds: usize,
     pub SetTextLineBounds:
         unsafe extern "system" fn(*mut core::ffi::c_void, TextLineBounds) -> windows_core::HRESULT,
+    OpticalMarginAlignment: usize,
+    pub SetOpticalMarginAlignment: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        OpticalMarginAlignment,
+    ) -> windows_core::HRESULT,
 }
 windows_core::imp::define_interface!(
     ITextBlockStatics,
@@ -19625,6 +19642,10 @@ pub struct ITextBlockStatics_Vtbl {
         *mut *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
     pub TextLineBoundsProperty: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+    pub OpticalMarginAlignmentProperty: unsafe extern "system" fn(
         *mut core::ffi::c_void,
         *mut *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
@@ -26010,6 +26031,21 @@ unsafe impl Send for NumberBoxValueChangedEventArgs {}
 unsafe impl Sync for NumberBoxValueChangedEventArgs {}
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct OpticalMarginAlignment(pub i32);
+impl OpticalMarginAlignment {
+    pub const None: Self = Self(0);
+    pub const TrimSideBearings: Self = Self(1);
+}
+impl windows_core::imp::TypeKind for OpticalMarginAlignment {
+    type TypeKind = windows_core::imp::CopyType;
+}
+impl windows_core::RuntimeType for OpticalMarginAlignment {
+    const SIGNATURE: windows_core::imp::ConstBuffer = windows_core::imp::ConstBuffer::from_slice(
+        b"enum(Microsoft.UI.Xaml.OpticalMarginAlignment;i4)",
+    );
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct Orientation(pub i32);
 impl Orientation {
     pub const Vertical: Self = Self(0);
@@ -30556,6 +30592,16 @@ impl TextBlock {
         Self::ITextBlockStatics(|this| unsafe {
             let mut result__ = core::mem::zeroed();
             (windows_core::Interface::vtable(this).TextLineBoundsProperty)(
+                windows_core::Interface::as_raw(this),
+                &mut result__,
+            )
+            .and_then(|| windows_core::imp::Type::from_abi(result__))
+        })
+    }
+    pub(crate) fn OpticalMarginAlignmentProperty() -> windows_core::Result<DependencyProperty> {
+        Self::ITextBlockStatics(|this| unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(this).OpticalMarginAlignmentProperty)(
                 windows_core::Interface::as_raw(this),
                 &mut result__,
             )
