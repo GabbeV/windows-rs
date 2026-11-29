@@ -213,8 +213,8 @@ Microsoft::UI::Xaml::Controls::ITeachingTipStatics::{get_ActionButtonContentProp
 Microsoft::UI::Xaml::Controls::ItemCollection::{}
 Microsoft::UI::Xaml::Controls::ItemsRepeater::CreateInstance
 Microsoft::UI::Xaml::Controls::ISystemBackdropElement::{put_CornerRadius, put_SystemBackdrop}
-Microsoft::UI::Xaml::Controls::ITextBlock::{get_FontWeight, get_Text, put_FontSize, put_FontWeight, put_Foreground, put_IsTextSelectionEnabled, put_MaxLines, put_Padding, put_Text, put_TextTrimming, put_TextWrapping}
-Microsoft::UI::Xaml::Controls::ITextBlockStatics::{get_FontWeightProperty, get_ForegroundProperty, get_IsTextSelectionEnabledProperty, get_MaxLinesProperty, get_TextTrimmingProperty, get_TextWrappingProperty}
+Microsoft::UI::Xaml::Controls::ITextBlock::{get_FontWeight, get_Text, put_FontSize, put_FontWeight, put_Foreground, put_IsTextSelectionEnabled, put_MaxLines, put_Padding, put_Text, put_TextLineBounds, put_TextTrimming, put_TextWrapping}
+Microsoft::UI::Xaml::Controls::ITextBlockStatics::{get_FontWeightProperty, get_ForegroundProperty, get_IsTextSelectionEnabledProperty, get_MaxLinesProperty, get_TextLineBoundsProperty, get_TextTrimmingProperty, get_TextWrappingProperty}
 Microsoft::UI::Xaml::Controls::ITextBox::{add_TextChanged, get_AcceptsReturn, get_PlaceholderText, get_SelectionLength, get_SelectionStart, get_Text, get_TextWrapping, put_AcceptsReturn, put_Header, put_PlaceholderText, put_SelectionLength, put_SelectionStart, put_Text, put_TextWrapping, remove_TextChanged}
 Microsoft::UI::Xaml::Controls::ITextBoxStatics::{get_AcceptsReturnProperty, get_PlaceholderTextProperty, get_TextWrappingProperty}
 Microsoft::UI::Xaml::Controls::ITimePicker::{add_SelectedTimeChanged, put_ClockIdentifier, put_Header, put_MinuteIncrement, remove_SelectedTimeChanged}
@@ -411,6 +411,7 @@ Microsoft::UI::Xaml::Shapes::IShapeStatics::{get_FillProperty, get_StrokePropert
 Microsoft::UI::Xaml::Shapes::Line::CreateInstance
 Microsoft::UI::Xaml::Shapes::Rectangle::CreateInstance
 Microsoft::UI::Xaml::Style::{}
+Microsoft::UI::Xaml::TextLineBounds
 Microsoft::UI::Xaml::TextTrimming
 Microsoft::UI::Xaml::TextWrapping
 Microsoft::UI::Xaml::UIElement::{}

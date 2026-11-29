@@ -244,6 +244,7 @@ pub enum PropertyId {
     SystemBackdrop,
     Tag,
     Text,
+    TextLineBounds,
     TextTrimming,
     TextWrapping,
     Title,
@@ -1163,6 +1164,13 @@ pub fn property_contract(kind: ObjectType, id: PropertyId) -> Option<PropertyCon
         (ObjectType::TextBlock, PropertyId::MaxLines) => Some(PropertyContract {
             id,
             value: ValueType::I32,
+        }),
+        (ObjectType::TextBlock, PropertyId::TextLineBounds) => Some(PropertyContract {
+            id,
+            value: ValueType::Enum {
+                kind: "TextLineBounds",
+                variants: &["Full", "TrimToCapHeight", "TrimToBaseline", "Tight"],
+            },
         }),
         (ObjectType::TextBox, PropertyId::Text) => Some(PropertyContract {
             id,
@@ -2411,6 +2419,7 @@ pub(crate) fn property_order(kind: ObjectType, id: PropertyId) -> usize {
         (ObjectType::TextBlock, PropertyId::IsTextSelectionEnabled) => 32,
         (ObjectType::TextBlock, PropertyId::TextTrimming) => 33,
         (ObjectType::TextBlock, PropertyId::MaxLines) => 34,
+        (ObjectType::TextBlock, PropertyId::TextLineBounds) => 35,
         (ObjectType::TextBox, PropertyId::Text) => 26,
         (ObjectType::TextBox, PropertyId::PlaceholderText) => 27,
         (ObjectType::TextBox, PropertyId::AcceptsReturn) => 28,
@@ -2914,6 +2923,7 @@ pub(crate) const ALL_PROPERTY_IDS: &[PropertyId] = &[
     PropertyId::SystemBackdrop,
     PropertyId::Tag,
     PropertyId::Text,
+    PropertyId::TextLineBounds,
     PropertyId::TextTrimming,
     PropertyId::TextWrapping,
     PropertyId::Title,

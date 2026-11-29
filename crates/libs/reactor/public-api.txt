@@ -426,6 +426,11 @@ pub windows_reactor::TeachingTipPlacementMode::RightTop
 pub windows_reactor::TeachingTipPlacementMode::Top
 pub windows_reactor::TeachingTipPlacementMode::TopLeft
 pub windows_reactor::TeachingTipPlacementMode::TopRight
+#[non_exhaustive] pub enum windows_reactor::TextLineBounds
+pub windows_reactor::TextLineBounds::Full
+pub windows_reactor::TextLineBounds::Tight
+pub windows_reactor::TextLineBounds::TrimToBaseline
+pub windows_reactor::TextLineBounds::TrimToCapHeight
 #[non_exhaustive] pub enum windows_reactor::TextTrimming
 pub windows_reactor::TextTrimming::CharacterEllipsis
 pub windows_reactor::TextTrimming::Clip
@@ -3683,6 +3688,7 @@ pub fn windows_reactor::TextBlock::relative_align_right(self) -> Self
 pub fn windows_reactor::TextBlock::relative_align_top(self) -> Self
 pub fn windows_reactor::TextBlock::relative_align_vertical_center(self) -> Self
 pub fn windows_reactor::TextBlock::text(self, impl core::convert::AsRef<str>) -> Self
+pub fn windows_reactor::TextBlock::text_line_bounds(self, windows_reactor::TextLineBounds) -> Self
 pub fn windows_reactor::TextBlock::text_trimming(self, windows_reactor::TextTrimming) -> Self
 pub fn windows_reactor::TextBlock::text_wrapping(self, windows_reactor::TextWrapping) -> Self
 pub fn windows_reactor::TextBlock::transitions<T>(self, T) -> Self where T: core::iter::traits::collect::IntoIterator<Item = windows_reactor::ThemeTransition>

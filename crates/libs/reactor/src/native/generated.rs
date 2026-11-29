@@ -4779,6 +4779,34 @@ impl GeneratedHandle {
             (Self::TextBlock(object), PropertyId::MaxLines, Some(PropertyValue::I32(value))) => {
                 Some(object.SetMaxLines(*value).map_err(Into::into))
             }
+            (Self::TextBlock(object), PropertyId::TextLineBounds, None) => Some(
+                object
+                    .cast::<native::IDependencyObject>()
+                    .map_err(Into::into)
+                    .and_then(|object| {
+                        native::TextBlock::TextLineBoundsProperty()
+                            .map_err(Into::into)
+                            .and_then(|property| object.ClearValue(&property).map_err(Into::into))
+                    }),
+            ),
+            (
+                Self::TextBlock(object),
+                PropertyId::TextLineBounds,
+                Some(PropertyValue::Enum {
+                    kind: "TextLineBounds",
+                    variant,
+                }),
+            ) => Some(
+                object
+                    .SetTextLineBounds(match *variant {
+                        "Full" => native::TextLineBounds::Full,
+                        "TrimToCapHeight" => native::TextLineBounds::TrimToCapHeight,
+                        "TrimToBaseline" => native::TextLineBounds::TrimToBaseline,
+                        "Tight" => native::TextLineBounds::Tight,
+                        _ => unreachable!("validated enum variant"),
+                    })
+                    .map_err(Into::into),
+            ),
             (Self::Button(object), PropertyId::Background, None) => Some(
                 object
                     .value

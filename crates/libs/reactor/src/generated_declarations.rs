@@ -1501,6 +1501,36 @@ impl TeachingTipPlacementMode {
 }
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum TextLineBounds {
+    Full,
+    TrimToCapHeight,
+    TrimToBaseline,
+    Tight,
+}
+impl TextLineBounds {
+    pub(crate) fn property_value(self) -> PropertyValue {
+        match self {
+            Self::Full => PropertyValue::Enum {
+                kind: "TextLineBounds",
+                variant: "Full",
+            },
+            Self::TrimToCapHeight => PropertyValue::Enum {
+                kind: "TextLineBounds",
+                variant: "TrimToCapHeight",
+            },
+            Self::TrimToBaseline => PropertyValue::Enum {
+                kind: "TextLineBounds",
+                variant: "TrimToBaseline",
+            },
+            Self::Tight => PropertyValue::Enum {
+                kind: "TextLineBounds",
+                variant: "Tight",
+            },
+        }
+    }
+}
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum TextTrimming {
     None,
     CharacterEllipsis,
@@ -1917,6 +1947,13 @@ impl TextBlock {
         self.0 = self
             .0
             .property(PropertyId::MaxLines, PropertyValue::I32(max_lines));
+        self
+    }
+    pub fn text_line_bounds(mut self, text_line_bounds: TextLineBounds) -> Self {
+        self.0 = self.0.property(
+            PropertyId::TextLineBounds,
+            text_line_bounds.property_value(),
+        );
         self
     }
     visual_methods!();

@@ -19501,6 +19501,15 @@ impl ITextBlock {
             .ok()
         }
     }
+    pub(crate) fn SetTextLineBounds(&self, value: TextLineBounds) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).SetTextLineBounds)(
+                windows_core::Interface::as_raw(self),
+                value,
+            )
+            .ok()
+        }
+    }
 }
 #[repr(C)]
 pub struct ITextBlock_Vtbl {
@@ -19563,6 +19572,9 @@ pub struct ITextBlock_Vtbl {
     MaxLines: usize,
     pub SetMaxLines:
         unsafe extern "system" fn(*mut core::ffi::c_void, i32) -> windows_core::HRESULT,
+    TextLineBounds: usize,
+    pub SetTextLineBounds:
+        unsafe extern "system" fn(*mut core::ffi::c_void, TextLineBounds) -> windows_core::HRESULT,
 }
 windows_core::imp::define_interface!(
     ITextBlockStatics,
@@ -19609,6 +19621,10 @@ pub struct ITextBlockStatics_Vtbl {
     SelectedTextProperty: usize,
     SelectionHighlightColorProperty: usize,
     pub MaxLinesProperty: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+    pub TextLineBoundsProperty: unsafe extern "system" fn(
         *mut core::ffi::c_void,
         *mut *mut core::ffi::c_void,
     ) -> windows_core::HRESULT,
@@ -30536,6 +30552,16 @@ impl TextBlock {
             .and_then(|| windows_core::imp::Type::from_abi(result__))
         })
     }
+    pub(crate) fn TextLineBoundsProperty() -> windows_core::Result<DependencyProperty> {
+        Self::ITextBlockStatics(|this| unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(this).TextLineBoundsProperty)(
+                windows_core::Interface::as_raw(this),
+                &mut result__,
+            )
+            .and_then(|| windows_core::imp::Type::from_abi(result__))
+        })
+    }
     fn ITextBlockStatics<R, F: FnOnce(&ITextBlockStatics) -> windows_core::Result<R>>(
         callback: F,
     ) -> windows_core::Result<R> {
@@ -30816,6 +30842,22 @@ impl core::ops::Not for TextGetOptions {
     fn not(self) -> Self {
         Self(self.0.not())
     }
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct TextLineBounds(pub i32);
+impl TextLineBounds {
+    pub const Full: Self = Self(0);
+    pub const TrimToCapHeight: Self = Self(1);
+    pub const TrimToBaseline: Self = Self(2);
+    pub const Tight: Self = Self(3);
+}
+impl windows_core::imp::TypeKind for TextLineBounds {
+    type TypeKind = windows_core::imp::CopyType;
+}
+impl windows_core::RuntimeType for TextLineBounds {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::from_slice(b"enum(Microsoft.UI.Xaml.TextLineBounds;i4)");
 }
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
