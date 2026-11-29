@@ -214,12 +214,14 @@ pub enum ThemeBrush {
     CardStroke,
     SystemCritical,
     SystemCriticalBackground,
+    AccentTertiary,
 }
 
 impl ThemeBrush {
     pub(crate) const fn resource_key(self) -> &'static str {
         match self {
             Self::Accent => "AccentFillColorDefaultBrush",
+            Self::AccentTertiary => "AccentFillColorTertiaryBrush",
             Self::AccentText => "AccentTextFillColorPrimaryBrush",
             Self::PrimaryText => "TextFillColorPrimaryBrush",
             Self::SolidBackground => "SolidBackgroundFillColorBaseBrush",

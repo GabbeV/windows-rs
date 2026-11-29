@@ -442,6 +442,7 @@ pub windows_reactor::TextWrapping::Wrap
 pub windows_reactor::TextWrapping::WrapWholeWords
 #[repr(u8)] pub enum windows_reactor::ThemeBrush
 pub windows_reactor::ThemeBrush::Accent
+pub windows_reactor::ThemeBrush::AccentTertiary
 pub windows_reactor::ThemeBrush::AccentText
 pub windows_reactor::ThemeBrush::CardBackground
 pub windows_reactor::ThemeBrush::CardStroke
